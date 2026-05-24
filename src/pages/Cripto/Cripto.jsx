@@ -1,9 +1,9 @@
 export default function Cripto(){
     return(
         <section>
-            <div className="contain">
+            <div className="container">
                 <div className="cr_block">
-                <p>cr</p>
+                <p>Cripto</p>
                 </div>
             </div>
         </section>

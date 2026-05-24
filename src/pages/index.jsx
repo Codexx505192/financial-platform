@@ -4,12 +4,16 @@ import Header from "@/widjets/Header/Header";
 import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
-import Btn from "@/widjets/Btn/Btn";
 import Form from "@/widjets/Form/Form";
 import TabsSection from "@/widjets/TabsSection/TabsSection";
-import Mining from "./Mining/Mining";
+import Mining from "../widjets/Mining/Mining";
 import Cripto from "./Cripto/Cripto";
 import FeedbackSection from "./FeedbackSection/FeedbeckSection";
+import Footer from "@/widjets/Footer/Footer";
+import TgBot from "@/widjets/TgBot/Tg";
+import Tools from "@/widjets/Tools/Tools";
+import Nvest from "@/widjets/Nvest/Nvest";
+import Nws from "@/widjets/Nws/Nws";
 
 export default function Home() {
 const [openMenu, setOpenMenu] = useState(false)
@@ -30,7 +34,7 @@ if(contentType){
   tabContent = <p>нажми на кнопку</p>
 }
 
-const [tab, setTab] = useState("feedbeck")
+const [tab, setTab] = useState("main")
 
   return (
     <>
@@ -801,36 +805,7 @@ const [tab, setTab] = useState("feedbeck")
 
          <section>
           <div className="container">
-            <div className="calcutator_tg_block">
-              <div className="calc_tg_left">
-                <p className="txt32">
-                  САМЫЙ Удобный
-                </p>
-
-                <p className="txt33">
-                  КАЛЬКУЛЯТОР <br />
-                  В TELEGRAM
-                </p>
-                
-                <p className="txt34">
-                  Также вы можете рассчитать доходность  <br />
-                   вашего устройства в нашем Telegram-канале
-                </p>
-
-
-                <button className="btn8">
-      
-                  <Link href="#" className="lnk6">
-                  в Telegram
-                  </Link>
-                </button>
-              </div>
-
-              <div className="tg_right">
-                <img src="./img/tg_right.png" alt="" />
-              </div>
-            </div>
-
+            <TgBot/>
           </div>
 
          </section>
@@ -1502,9 +1477,16 @@ const [tab, setTab] = useState("feedbeck")
                 {tab == "main" && <>
                 <Mining/>
                 <Cripto/>
+                <Nws/>
+                <Nvest/>
                 </>}
 
                 {tab == "feedbeck" && <FeedbackSection/>}
+                {tab == "crypto" && <Cripto/>}
+                {tab == "news" && <Nws/>}
+                {tab == "mining" && <Mining/>}
+                {tab == "tools" && <Tools/>}
+                {tab == "invest" && <Nvest/>}
                 
             </div>
         
@@ -1625,96 +1607,7 @@ const [tab, setTab] = useState("feedbeck")
 
           <section>
             <div className="container">
-              <footer>
-                <p className="txt57">ТОП МАЙНИНГ</p>
-                  
-                  <div className="footer_bottom">
-                    <div className="footer_l">
-                      <p className="txt58">ПОДПИСАТЬСЯ НА НОВОСТИ</p>
-
-                      <div className="eml_b">
-                        <input type="email" className="inp4" placeholder="E-mail"/>
-                      </div>
-
-                      <p className="txt59">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</p>
-                    </div>
-
-                    <div className="footr_cn">
-                      <div className="ftr_itm">
-                      <ul className="ul3">
-                        <li>
-                          <Link href="#" className="lnk12">
-                         МАЙНИНГ-КАЛЬКУЛЯТОР
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                          ASIC-МАЙНЕРЫ
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                          GPU
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                         CPU
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                          TELEGRAM
-                          </Link>
-                        </li>
-                      </ul>
-                      </div>
-                             
-                       <div className="ftr_itm">
-                      <ul className="ul3">
-                        <li>
-                          <Link href="#" className="lnk12">
-                         РЕЙТИНГИ
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                          СТАТЬИ
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                          КАТАЛОГ ОРГАНИЗАЦИЙ
-                         </Link>
-                        </li>
-
-                        <li>
-                          <Link href="#" className="lnk12">
-                          SITE MAP
-                         </Link>
-                        </li>
-
-                        <li>
-                         © 2024 ТОП-МАЙНИНГ
-                        </li>
-                      </ul>
-                      </div>
-      
-                    </div>
-                     
-                     <div className="btn_top">
-                      <Link href="#" className="tp">
-                          ^
-                      </Link>
-                     </div>
-                  </div>
-              </footer>
+              <Footer/>
 
             </div>
           </section>

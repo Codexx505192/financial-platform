@@ -148,7 +148,7 @@ const [openMenu, setOpenMenu] = useState(false)
                       <img src="./img/icon4.png" alt="" />
                     </div>
 
-                  <Link href="#" className="lnk">
+                  <Link href="/asic" className="lnk">
                    ASIC-майнеры
                   </Link>
                   </li>

@@ -1,4 +1,4 @@
-import Btn from "@/widjets/Btn/Btn";
+import Button from "../Button/Button";
 
 
 export default function TabsSection({active, onChange}){
@@ -6,14 +6,62 @@ export default function TabsSection({active, onChange}){
         <section>
             <div className="container">
                 <div className="inter_b">
-                <Btn sActive={active == "main"} onClick={() => onChange("main")}>
-                    Все
-                </Btn>
+    <Button
+        isActive={active === "main"}
+        onClick={() => onChange("main")}
+    >
+        Все
+    </Button>
 
-                <Btn sActive={active == "feedback"} onChange={() => onChange("feedback")}>
-                    Новости
-                </Btn>
-                </div>
+    <Button
+        isActive={active === "news"}
+        onClick={() => onChange("news")}
+    >
+        Новости
+    </Button>
+
+    <Button
+        isActive={active === "mining"}
+        onClick={() => onChange("mining")}
+    >
+        МАЙНИНГ
+    </Button>
+
+    <Button
+        isActive={active === "crypto"}
+        onClick={() => onChange("crypto")}
+    >
+        Криптовалюты
+    </Button>
+
+    <Button
+        isActive={active === "tools"}
+        onClick={() => onChange("tools")}
+    >
+        Инструменты и сервисы
+    </Button>
+
+    <Button
+        isActive={active === "invest"}
+        onClick={() => onChange("invest")}
+    >
+        Инвестиций
+    </Button>
+
+    <Button
+        isActive={active === "beginner"}
+        onClick={() => onChange("beginner")}
+    >
+        Новичкам
+    </Button>
+
+    <Button
+        isActive={active === "other"}
+        onClick={() => onChange("other")}
+    >
+        Разное
+    </Button>
+</div>
             </div>
         </section>
     )
